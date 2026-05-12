@@ -4,34 +4,38 @@ Rafi Hadianto Aribowo
 PBM (B)
 
 # Struktur Folder
+```
 lib/
 ├── configs/
-│   └── config.dart           # Konfigurasi BASE URL & Endpoint API
+│   └── config.dart
 ├── models/
-│   ├── produk_model.dart     # Mapping JSON untuk data Produk
-│   └── user_model.dart       # Mapping JSON untuk data User & Token
+│   ├── produk_model.dart
+│   └── user_model.dart
+├── pages/
+│   ├── fetch_product_page.dart
+│   ├── home_page.dart
+│   ├── login_page.dart
+│   ├── manajemen_page.dart
+│   └── submit_produk_page.dart
 ├── providers/
-│   ├── auth_provider.dart    # State management untuk Login & Logout
-│   ├── manajemen_produk_provider.dart # Logic untuk Simpan Produk
-│   ├── produk_provider.dart  # State management untuk List Produk
-│   └── submit_produk_provider.dart    # Logic untuk Submit Tugas
-├── screens/
-│   ├── home_page.dart        # UI Halaman Utama (Katalog)
-│   ├── login_page.dart       # UI Halaman Login
-│   ├── manajemen_page.dart   # UI Halaman Tambah/Simpan Produk
-│   └── submit_produk_page.dart # UI Halaman Pengumpulan Tugas
+│   ├── auth_provider.dart
+│   ├── manajemen_produk_provider.dart
+│   ├── produk_provider.dart
+│   └── submit_produk_provider.dart
 ├── services/
-│   ├── auth_service.dart     # Service API untuk Autentikasi
-│   └── produk_service.dart   # Service API untuk Produk & Submit
+│   ├── auth_service.dart
+│   ├── produk_service.dart
+│   └── submit_service.dart
 ├── utils/
-│   ├── color.dart            # Definisi palet warna aplikasi
-│   ├── font.dart             # Konfigurasi Google Fonts (Poppins)
-│   └── routes.dart           # Pengaturan navigasi (Named Routes)
+│   ├── color.dart
+│   ├── font.dart
+│   └── routes.dart
 ├── widgets/
-│   ├── kartu_produk.dart     # Custom Widget Kartu (Shadow & Stroke)
-│   ├── kolom_teks.dart       # Custom Widget Input Field
-│   └── tombol.dart           # Custom Widget Button (Loading state)
-└── main.dart                 # Entry point & Provider initialization
+│   ├── kartu_produk.dart
+│   ├── kolom_teks.dart
+│   └── tombol.dart
+└── main.dart
+```
 
 # Screenshort
 | Login Page | Home Page | Katalog Produk |
