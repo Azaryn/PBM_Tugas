@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+// import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:pbm_tugas/configs/config.dart';
 import 'package:pbm_tugas/models/produk_model.dart';
@@ -9,9 +9,9 @@ class ProdukService {
   Future<List<ProdukModel>> fetchProducts(String token) async {
     final url = Uri.https(ApiConfig.baseUrl, ApiConfig.productsEndpoint);
 
-    debugPrint('=== FETCH PRODUCTS ===');
-    debugPrint('Token being sent: "$token"');
-    debugPrint('Token length: ${token.length}');
+    // debugPrint('___________FETCH_PRODUCTS___________');
+    // debugPrint('Token being sent: "$token"');
+    // debugPrint('Token length: ${token.length}');
 
     final response = await http.get(
       url,
@@ -22,8 +22,8 @@ class ProdukService {
       },
     );
 
-    debugPrint('Fetch status: ${response.statusCode}');
-    debugPrint('Fetch body: ${response.body}');
+    // debugPrint('Fetch status: ${response.statusCode}');
+    // debugPrint('Fetch body: ${response.body}');
 
     if (response.statusCode == 200) {
       final Map<String, dynamic> responseData = jsonDecode(response.body);
@@ -43,10 +43,10 @@ class ProdukService {
   }) async {
     final url = Uri.https(ApiConfig.baseUrl, ApiConfig.productsEndpoint);
 
-    debugPrint('=== POST PRODUCT ===');
-    debugPrint('Token being sent: "$token"');
-    debugPrint('Token length: ${token.length}');
-    debugPrint('Payload: name=$name, price=$price, description=$description');
+    // debugPrint('___________POST_PRODUCT___________');
+    // debugPrint('Token being sent: "$token"');
+    // debugPrint('Token length: ${token.length}');
+    // debugPrint('Payload: name=$name, price=$price, description=$description');
 
     final response = await http.post(
       url,
@@ -62,8 +62,8 @@ class ProdukService {
       }),
     );
 
-    debugPrint('Post status: ${response.statusCode}');
-    debugPrint('Post body: ${response.body}');
+    // debugPrint('Post status: ${response.statusCode}');
+    // debugPrint('Post body: ${response.body}');
 
     if (response.statusCode == 200 || response.statusCode == 201) {
       return jsonDecode(response.body);

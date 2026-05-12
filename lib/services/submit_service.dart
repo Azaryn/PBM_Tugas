@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+// import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:pbm_tugas/configs/config.dart';
 
@@ -14,8 +14,8 @@ class SubmitService {
   }) async {
     final url = Uri.https(ApiConfig.baseUrl, ApiConfig.submitEndpoint);
 
-    debugPrint('Token being sent: "$token"');
-    debugPrint('Token length: ${token.length}');
+    // debugPrint('Token being sent: "$token"');
+    // debugPrint('Token length: ${token.length}');
 
     final response = await http.post(
       url,
@@ -32,8 +32,8 @@ class SubmitService {
       }),
     );
 
-    debugPrint('Submit status: ${response.statusCode}');
-    debugPrint('Submit body: ${response.body}');
+    // debugPrint('Submit status: ${response.statusCode}');
+    // debugPrint('Submit body: ${response.body}');
 
     if (response.statusCode == 200 || response.statusCode == 201) {
       return jsonDecode(response.body);

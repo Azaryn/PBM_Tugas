@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+// import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:pbm_tugas/configs/config.dart';
 import 'package:pbm_tugas/models/user_model.dart';
@@ -19,16 +19,16 @@ class AuthService {
       }),
     );
 
-    debugPrint('=== LOGIN RESPONSE ===');
-    debugPrint('Status: ${response.statusCode}');
-    debugPrint('Body: ${response.body}');
+    // debugPrint('___________LOGIN_RESPONSE___________');
+    // debugPrint('Status: ${response.statusCode}');
+    // debugPrint('Body: ${response.body}');
 
     if (response.statusCode == 200) {
         final Map<String, dynamic> data = jsonDecode(response.body);
         final String? token = data['data']['token']; 
         final Map<String, dynamic> userData = data['data']['user'];
         userData['token'] = token; 
-        debugPrint('Parsed token: $token');
+        // debugPrint('Parsed token: $token');
         return UserModel.fromJson(userData);
     } else {
       final error = jsonDecode(response.body);
